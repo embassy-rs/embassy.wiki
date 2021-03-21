@@ -33,4 +33,4 @@ The Direct Memory Access controller (DMA) is a controller that is present in MCU
 
 ## Conclusion
 
-If Embassy sounds exciting to you, then click Get Started to get started!
+If Embassy sounds exciting to you, then click [Getting Started](https://github.com/embassy-rs/embassy/wiki/Getting-Started) to get started!
