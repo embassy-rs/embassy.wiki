@@ -15,10 +15,10 @@ devices Embassy supports, such as stm32 and nrf, memory is generally large enoug
 
 ## What is Embassy?
 
-Embassy is an `executor` and a Hardware Access Layer (HAL). The `executor` is a scheduler that executes a fixed number of tasks, allocated at startup.
-The HAL is an API that you can use to access certain blocking functionality, such as USART, UART, I2C, SPI, CAN, and USB. Embassy doesn't provide
-access to non-blocking functionality, such as GPIO, because non-blocking functionality doesn't require special treatment to work with Embassy. For such
-functionality, existing HALs are recommended.
+Embassy is an `executor` and a Hardware Access Layer (HAL). The `executor` is a scheduler that generally executes a fixed number of tasks,
+allocated at startup, though more can be added later. The HAL is an API that you can use to access certain blocking functionality, such as USART,
+UART, I2C, SPI, CAN, and USB. Embassy doesn't provide access to non-blocking functionality, such as GPIO, because non-blocking functionality doesn't 
+require special treatment to work with Embassy. For such functionality, existing HALs are recommended.
 
 Embassy also provides a delay trait that can  be used to delay a task by a fixed number of microseconds or milliseconds. For less than one microsecond,
 blocking delays should be used because the cost of context-switching is too high and the `executor` will be unable to provide accurate timing.
