@@ -23,7 +23,7 @@ functionality, existing HALs are recommended.
 Embassy also provides a delay trait that can  be used to delay a task by a fixed number of microseconds or milliseconds. For less than one microsecond,
 blocking delays should be used because the cost of context-switching is too high and the `executor` will be unable to provide accurate timing.
 
-## What is DMA
+## What is DMA?
 
 For most I/O in embedded devices, the peripheral doesn't directly support the transmission of multiple bits at once, with CAN being a notable exception.
 Instead, the MCU must write each byte, one at a time, and then wait until the peripheral is ready to send the next. For high I/O rates, this can pose
