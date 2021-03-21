@@ -1,5 +1,3 @@
-# Using USART/USART
-
 Note: The buffer used must use `singleton` so that DMA can correctly access the buffer.
 
 
