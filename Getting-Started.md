@@ -61,19 +61,21 @@ Next, we create a new instance of `RTC` and store it in a `Forever` struct:
 
 ```rust
 static ALARM: Forever<rtc::Alarm<pac::TIM2>> = Forever::new();
-...
+```
+
+```rust
 let rtc = RTC.put(rtc::RTC::new(p.TIM2, interrupt::take!(TIM2), clocks));
 ```
 
-There are several new concepts in this line. First, `interrupt::take!(TIM2)` is a macro that takes an interrupt from the global interrupt table and
-assigns it to an object. Programs using embassy are not permitted to declare their own interrupt handlers using the standard rust methodology. Rather,
-programs must use the owned interrupts that Embassy provides in order to ensure that there are no conflicts. 
+There are several new concepts in this line. First, `interrupt::take!(TIM2)` is a macro that takes an interrupt from the global NVIC interrupt table and
+assigns it to an object. Programs using embassy do not typically declare their own interrupt handlers using the standard rust methodology. Rather,
+programs use the owned interrupts that Embassy provides in order to consistently track ownership of interrupts throughout the rust program.
 
 Next, `RTC` is a wrapper for one of the MCU's timers that allows Embassy's `executor` to set alarms and retrieve the current time. An RTC must be
-present for every MCU on which Embassy operates where delays are required. Finally, the `RTC` is stored in a `Forever` object which allows objects
+present for every MCU on which Embassy operates where delays are required. Finally, the `RTC` is stored in a `Forever` struct, which allows objects
 created after initialization to have a static lifetime.
 
-The next lines set the clock, create a new `executor`, and set the alarm for that executor as `RTC`. 
+The next lines set the monatomic clock, create a new `executor`, and set the alarm for that executor as an instance of `RTC`. 
 
 ```rust
 rtc.start();
@@ -96,6 +98,9 @@ executor.run(|spawner| {
     unwrap!(spawner.spawn(run2()));
 });
 ```
+
+Each task in embassy must be declared with the task macro, must not have generic arguments, and must be an async function. If such task need to later
+spawn more instances of itself or another task, it must accept `spawner`.
 
 ```rust
 #[task]
