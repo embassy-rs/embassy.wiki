@@ -47,7 +47,7 @@ generic parameters.
 
 ```rust
 #[task]
-async fn run2() {
+async fn run1() {
     loop {
         info!("tick");
         Timer::after(Duration::from_ticks(13000 as u64)).await;
