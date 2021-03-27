@@ -1,6 +1,4 @@
-## Hello, World
-
-To begin this example, you should:
+To begin, you should:
 
 - Have an MCU that embassy supports. We currently support stm32f4, stm32l0, and nrf series MCUs. We aim to support all common stm32 families.
 - Know how to compile, load, and debug a rust program on an embedded target.
@@ -12,6 +10,15 @@ If you're not familiar with embedded development, consult [the rust embedded dev
 Because embassy uses some unstable features to support async, embassy requires the rust nightly compiler. Even though embassy currently requires the
 nightly compiler, you can be confident that software written with embassy will continue to be supported into the future as the required compiler
 features become stabilized.
+
+## Hello, World
+
+Embassy has two options for creating a project: the basic and advanced API. The basic API assumes that every task runs at the same priority and
+that delays will be needed. The advanced API allows multiple-priority tasks and usage with other frameworks such as RTIC, but is more complex to set-up.
+Here, we will begin with the simple API.
+
+Though embassy does not require a particular HAL, the `stm32-rs` HAL is used to configure clocks if the basic API is used. Other HALs may be used
+with other peripherals, provided that they also use the standard svd2rust PAC.
 
 ### The `main` Function
 
