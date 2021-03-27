@@ -7,7 +7,7 @@ Timing is serviced by the `embassy::time::Timer` struct, which provides two timi
 
 
 
-```rs
+```rust
 use embassy::executor::{task, Executor};
 use embassy::time::{Duration, Timer};
 
