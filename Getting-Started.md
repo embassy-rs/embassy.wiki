@@ -27,8 +27,7 @@ To begin, let's create our `main` function:
 ```rust
 #[embassy::main(use_hse = 48)]
 async fn main(spawner: Spawner) {
-    let dp = embassy_stm32::Peripherals::take().unwrap();
-    let clocks = dp.clocks;
+    let (dp, clocks) = embassy_stm32::Peripherals::take().unwrap();
 
     spawner.spawn(run1()).unwrap();
 }
