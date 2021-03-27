@@ -37,7 +37,8 @@ async fn main(spawner: Spawner) {
 First, we the write main function and add an `embassy::main` attribute. The `embassy::main` attribute sets-up a simple clock and `executor`
 configuration using the specified arguments. In this case we use a high-speed external oscillator running at 48 Mhz. Then, we take our device
 peripherals with `embassy_stm32::Peripherals::take()`. This replaces the standard `pac::Peripherals::take()` call, because embassy takes some of the 
-peripherals during set-up. Finally, we use the spawner to spawn a task.
+peripherals during set-up. **If the basic set-up is used, `pac::Peripherals::take()` will panic,** though `cortex_m::Peripherals::take()` can be used
+as normal. Finally, we use the spawner to spawn a task.
 
 ### Declaring a `task`
 
