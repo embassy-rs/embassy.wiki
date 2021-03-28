@@ -15,7 +15,7 @@ features become stabilized.
 
 Embassy has two options for creating a project: the basic and advanced API. The basic API assumes that every task runs at the same priority and
 that delays will be needed. The advanced API allows multiple-priority tasks and usage with other frameworks such as RTIC, but is more complex to set-up.
-Here, we will begin with the simple API.
+Here, we will begin with the basic API.
 
 Though embassy does not require a particular HAL, the `stm32-rs` HAL is used to configure clocks if the basic API is used. Other HALs may be used
 with other peripherals, provided that they also use the standard svd2rust PAC.
@@ -36,8 +36,8 @@ async fn main(spawner: Spawner) {
 First, we the write main function and add an `embassy::main` attribute. The `embassy::main` attribute sets-up a simple clock and `executor`
 configuration using the specified arguments. In this case we use a high-speed external oscillator running at 48 Mhz. Then, we take our device
 peripherals with `embassy_stm32::Peripherals::take()`. This replaces the standard `pac::Peripherals::take()` call, because embassy takes some of the 
-peripherals during set-up. **If the basic set-up is used, `pac::Peripherals::take()` will panic,** though `cortex_m::Peripherals::take()` can be used
-as normal. Finally, we use the spawner to spawn a task.
+peripherals during set-up. **If the basic set-up is used, `pac::Peripherals::take()` will return `None`,** though `cortex_m::Peripherals::take()`
+can still be used as normal. Finally, we use the spawner to spawn a task.
 
 ### Declaring a `task`
 
