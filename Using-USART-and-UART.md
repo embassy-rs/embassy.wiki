@@ -1,7 +1,3 @@
-Note: The buffer used must use `singleton` so that DMA can correctly access the buffer.
-
-
-## Instantiating the USART
 In addition to the standard serial configuration, clocks, and interrupt name, the specific DMA streams must also be known.
 The DMA streams can be found in the MCU's reference manual under the `DMAn request mapping`. The stream configuration is type checked.
 
