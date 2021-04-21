@@ -1,7 +1,7 @@
 In addition to the standard serial configuration, clocks, and interrupt name, the specific DMA streams must also be known.
 The DMA streams can be found in the MCU's reference manual under the `DMAn request mapping`. The stream configuration is type checked.
 
-See [the f4 serial example](https://github.com/embassy-rs/embassy/blob/master/embassy-stm32f4-examples/src/bin/serial.rs#L64) for an example construction.
+See [the f4 serial example](https://github.com/embassy-rs/embassy/blob/master/embassy-stm32-examples/src/bin/serial.rs#L64) for an example construction.
 
 ### Reading
 To read from the USART, the `receive` method returns a future that completes when one of the following occurs:
