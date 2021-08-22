@@ -140,10 +140,12 @@ for this specific example program the `example_common` module can be replaced
 by:
 
 ```rust
-use defmt::*;
-use panic_probe as _;
-use defmt_rtt as _; // global logger
+use defmt::{info, unwrap}; // macros to log messages
+use defmt_rtt as _;        // indicates that the log target is the debugger
+use panic_probe as _;      // defines behavior on panic
 ```
+
+> There is also a macro call, `defmt::timestamp!`, which prepends some text to all the messages that will be printed via the debugger.
 
 Then, there is the main function, which is the function run when the chip starts
 receiving power or on reset:
