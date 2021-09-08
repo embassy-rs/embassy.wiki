@@ -1,7 +1,7 @@
 To begin, you should:
 
-- Have an MCU that embassy supports. We currently support stm32f4, stm32l0, and
-  nrf series MCUs. We aim to support all common stm32 families.
+- Have an MCU that embassy supports. We currently support nrf, stm32f0, stm32f4, stm32g0, stm32h7, stm32l0, stm32l4, stm32wb and
+  stm32wl series MCUs. We aim to support all common stm32 families.
 - Know how to compile, load, and debug a rust program on an embedded target.
 - Have an embedded probe that your IDE supports.
 - Have the nightly rust compiler with the applicable eabi target, for example
