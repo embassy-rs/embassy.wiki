@@ -284,7 +284,7 @@ you can create your own project.
 
 ## Create a project using embassy
 
-TODO
+TODO: Write section based on https://embassy.dev/book/dev/new_project.html
 
 
 ## Hello, World
