@@ -80,6 +80,9 @@ As you may have noticed, this line contains a chip name: `stm32f429zi`. Change
 it to match your chip (eg: `stm32f407vg` for STM32F407VGT6). This is used by
 `"memory-x"` feature to generate a `memory.x` file describing the memory of the
 chip, so that the linker knows where to put each part of your program.
+Advanced users: you can also supply a custom `memory.x` file by putting it in
+your project root (where `Cargo.toml` sits) - in this case remove the `memory-x`
+feature.
 
 Another component needs to know about the chip: `probe-run`, which interacts
 with a debugger to upload the program into the chip and get debug informations.
