@@ -119,7 +119,10 @@ This may download things, then it compiles the code and finally:
 └─ blinky::__embassy_main::task::{generator#0} @ src/bin/blinky.rs:27
 ```
 
-It works! Press `ctrl-c` to stop the program and the debugger. Now let's switch
+It works! Press `ctrl-c` to stop the program and the debugger.
+Re-open RTT printing can execute `probe-rs attach target/thumbv7em-none-eabi/debug/blinky --chip STM32F407VGTx`.
+
+Now let's switch
 to the funniest part: let's take a look at the code!
 
 
