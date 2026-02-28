@@ -7,4 +7,6 @@ What is unsafe:
 What is not unsafe:
 - reading/writing to flash
 
+See https://github.com/embassy-rs/embassy/issues/4226
+
 TODO: add more examples.
