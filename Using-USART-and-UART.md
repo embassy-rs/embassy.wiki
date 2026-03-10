@@ -13,5 +13,3 @@ To read from the USART, the `receive` method returns a future that completes whe
 The `transmit` method returns a future when one of the following occurs:
 1) the provided buffer is fully transmitted.
 2) an error occurs.
-
-Test edit.
