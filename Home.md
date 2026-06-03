@@ -1,7 +1,7 @@
 # Welcome to the Embassy Wiki
 
 For an introduction to the project, see [the book][1]. Otherwise, check the sidebar to look for guides to
-various issues that have previously arisen.
+various issues that have previously arisen. Reference manuals for stm32s available here: https://stm32.dirba.io/
 
 # The Wiki - purpose
 
